@@ -1,26 +1,26 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root { color-scheme: dark; }
+html { @apply bg-bg text-text; scroll-behavior: smooth; }
+
+/* Subtle layered background using your palette */
+body{
+  background:
+    radial-gradient(1000px 600px at 15% 0%, rgba(109,60,82,0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(75,33,56,0.22), transparent 65%),
+    linear-gradient(180deg, rgba(45,34,47,0.35), rgba(27,12,26,0.85)),
+    #1B0C1A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Fine dotted grid for depth */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image: radial-gradient(rgba(118,93,103,0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Selection matches peach highlight */
+::selection { background: rgba(250,220,213,.3); color:#1B0C1A; }
